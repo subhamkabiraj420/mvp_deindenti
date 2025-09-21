@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    container_name: veilvision-backend
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    container_name: veilvision-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
